@@ -1,0 +1,9 @@
+<RunSettings>
+  <Playwright>
+    <BrowserName>chromium</BrowserName>
+    <Headed>true</Headed>
+    <LaunchOptions>
+      <SlowMo>500</SlowMo> <!-- Opcional: Hace que la ejecución sea más lenta para que la veas mejor -->
+    </LaunchOptions>
+  </Playwright>
+</RunSettings>
