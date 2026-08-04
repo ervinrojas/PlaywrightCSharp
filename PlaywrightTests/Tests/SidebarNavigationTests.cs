@@ -7,11 +7,10 @@ using PlaywrightTests.Utilities;
 namespace PlaywrightTests.Tests;
 
 [Parallelizable(ParallelScope.Self)]
-public class SidebarNavigationTests : PageTest
+public class SidebarNavigationTests : BaseAdminTest
 {
-    private LoginPage _loginPage = null!;
-    private SidebarPage _sidebarPage = null!;
 
+    private SidebarPage _sidebarPage = null!;
     private string TraceDir = Path.Combine(TestContext.CurrentContext.WorkDirectory, "..", "..", "..", "traces");
 
     [SetUp]
@@ -26,10 +25,7 @@ public class SidebarNavigationTests : PageTest
             Sources = true
         });
 
-        await Page.GotoAsync($"{Config.BaseUrl}/web/index.php/auth/login", new() { WaitUntil = WaitUntilState.DOMContentLoaded });
-        _loginPage = new LoginPage(Page);
-        await _loginPage.Login(Config.AdminUser, Config.AdminPassword);
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Dashboard" })).ToBeVisibleAsync();
+        await Page.GotoAsync($"{Config.BaseUrl}/web/index.php/dashboard/index", new() { WaitUntil = WaitUntilState.DOMContentLoaded });
         _sidebarPage = new SidebarPage(Page);
     }
 
@@ -41,7 +37,7 @@ public class SidebarNavigationTests : PageTest
     }
 
     [Test]
-    public async Task SidebarNavigation_ShouldNavigateToEachMenuItem()
+    public async Task SidebarNavigation()
     {
         var expectedRoutes = new List<(string MenuName, string ExpectedPath, bool UseContains)>
         {
