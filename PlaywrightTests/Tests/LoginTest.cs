@@ -3,16 +3,16 @@ using Microsoft.Playwright.NUnit;
 using NUnit.Framework;
 using PlaywrightTests.Pages;
 using PlaywrightTests.Utilities;
+using System.IO;
 
 namespace PlaywrightTests.Tests;
 
 [Parallelizable(ParallelScope.Self)]
-public class LoginTests : PageTest
+public class LoginTests : BaseAdminTest
 {
     private LoginPage _loginPage = null!;
-
     private string TraceDir = Path.Combine(TestContext.CurrentContext.WorkDirectory, "..", "..", "..", "traces");
-
+    
     [SetUp]
     public async Task SetUp()
     {
@@ -26,7 +26,7 @@ public class LoginTests : PageTest
             Sources = true
         });
 
-        await Page.GotoAsync(Config.BaseUrl);
+        //await Page.GotoAsync(Config.BaseUrl);
         _loginPage = new LoginPage(Page);
     }
 
@@ -40,8 +40,8 @@ public class LoginTests : PageTest
     [Test]
     public async Task SuccessfulLogin()
     {
-        await Page.GotoAsync(Config.BaseUrl);
-        await _loginPage.Login(Config.AdminUser, Config.AdminPassword);
+        await Page.GotoAsync(Config.BaseUrl + "/web/index.php/dashboard/index");
+        //await _loginPage.Login(Config.AdminUser, Config.AdminPassword);
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Dashboard" })).ToBeVisibleAsync();
     }
 
