@@ -1,0 +1,19 @@
+## Ignore compilación de .NET (¡Para no subir la carpeta bin!)
+bin/
+obj/
+
+## Ignorar configuraciones locales de VS Code y Visual Studio
+.vs/
+.vscode/settings.json
+*.user
+*.suo
+
+## Ignorar archivos generados por Playwright en tiempo de ejecución
+playwright-traces/
+videos/
+.auth/
+test-results/
+
+## Ignorar paquetes de NuGet (se descargan solos al compilar)
+*.nupkg
+**/[Pp]ackages/*
