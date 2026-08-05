@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <EnvironmentVariables>
+    <!-- Aquí sobrescribes los valores por defecto de Config.cs -->
+    <ENV_NAME>PROD</ENV_NAME>
+    <ENV_URL>https://opensource-demo.orangehrmlive.com</ENV_URL>
+    <ENV_USER>Admin</ENV_USER>
+    <ENV_PASS>admin123</ENV_PASS>
+  </EnvironmentVariables>
+</RunSettings>
