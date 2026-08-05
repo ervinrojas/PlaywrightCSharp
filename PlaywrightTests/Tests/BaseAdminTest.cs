@@ -7,7 +7,7 @@ using System.IO;
 namespace PlaywrightTests.Tests;
 
 [TestFixture]
-public class BaseAdminTest : PageTest
+public class BaseAdminTest : BaseTest
 {
     private string AuthFile = Path.GetFullPath(".auth/admin.json");
 

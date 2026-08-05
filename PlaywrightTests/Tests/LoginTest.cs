@@ -11,31 +11,16 @@ namespace PlaywrightTests.Tests;
 public class LoginTests : BaseAdminTest
 {
     private LoginPage _loginPage = null!;
-    private string TraceDir = Path.Combine(TestContext.CurrentContext.WorkDirectory, "..", "..", "..", "traces");
     
     [SetUp]
     public async Task SetUp()
     {
     
-        Directory.CreateDirectory(TraceDir);
-
-        await Context.Tracing.StartAsync(new TracingStartOptions
-        {
-            Screenshots = true,
-            Snapshots = true,
-            Sources = true
-        });
-
-        //await Page.GotoAsync(Config.BaseUrl);
         _loginPage = new LoginPage(Page);
     }
 
     [TearDown]
-    public async Task TearDown()
-    {
-        string tracePath = Path.Combine(TraceDir, $"{TestContext.CurrentContext.Test.Name}.zip");
-        await Context.Tracing.StopAsync(new TracingStopOptions { Path = tracePath });
-    }
+    public async Task TearDown(){}
 
     [Test]
     public async Task SuccessfulLogin()
