@@ -38,7 +38,7 @@ jobs:
 
       # 4. Instalar los navegadores de Playwright en el servidor
       - name: Install Playwright Browsers
-        run: dotnet tool install --global Microsoft.Playwright.CLI && playwright install --with-deps chromium
+        run: dotnet tool install --global Microsoft.Playwright.CLI && playwright install --with-deps chromium -p PlaywrightTests/PlaywrightTests.csproj
 
       # 5. Ejecutar las pruebas
       # Fíjate que NO usamos --settings. ¡Las variables de entorno ya están inyectadas!
