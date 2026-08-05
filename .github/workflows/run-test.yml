@@ -1,0 +1,46 @@
+name: Run Playwright Tests in Staging
+
+# Esto hace que el flujo se ejecute cada vez que haces push a main
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    name: Ejecutar Pruebas E2E
+    runs-on: ubuntu-latest # Usaremos un servidor Linux de GitHub
+    
+    # AQUÍ ESTÁ LA MAGIA: Inyectamos las variables de entorno al servidor
+    env:
+      ENV_NAME: STAGING-Automatizado
+      # Las URLs y usuarios pueden ir escritos directamente si no son ultra secretos
+      ENV_URL: "https://opensource-demo.orangehrmlive.com" 
+      ENV_USER: "Admin"
+      # LAS CONTRASEÑAS NUNCA van aquí. Se leen de los "Secrets" de GitHub
+      ENV_PASS: ${{ secrets.ENV_PASSWORD }} 
+
+    steps:
+      # 1. Descargar el código de tu repositorio
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Instalar .NET 8
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # 3. Restaurar dependencias (NuGet)
+      - name: Restore dependencies
+        run: dotnet restore PlaywrightTests/PlaywrightTests.csproj
+
+      # 4. Instalar los navegadores de Playwright en el servidor
+      - name: Install Playwright Browsers
+        run: dotnet tool install --global Microsoft.Playwright.CLI && playwright install --with-deps chromium
+
+      # 5. Ejecutar las pruebas
+      # Fíjate que NO usamos --settings. ¡Las variables de entorno ya están inyectadas!
+      - name: Run Tests
+        run: dotnet test PlaywrightTests/PlaywrightTests.csproj --filter "SuccessfulLogin"
