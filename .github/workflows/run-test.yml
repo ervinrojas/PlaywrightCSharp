@@ -1,6 +1,5 @@
 name: Run Playwright Tests in Staging
 
-# Esto hace que el flujo se ejecute cada vez que haces push a main
 on:
   push:
     branches: [ "main" ]
@@ -10,37 +9,36 @@ on:
 jobs:
   test:
     name: Ejecutar Pruebas E2E
-    runs-on: ubuntu-latest # Usaremos un servidor Linux de GitHub
+    runs-on: ubuntu-latest 
     
-    # AQUÍ ESTÁ LA MAGIA: Inyectamos las variables de entorno al servidor
     env:
       ENV_NAME: STAGING-Automatizado
-      # Las URLs y usuarios pueden ir escritos directamente si no son ultra secretos
       ENV_URL: "https://opensource-demo.orangehrmlive.com" 
       ENV_USER: "Admin"
-      # LAS CONTRASEÑAS NUNCA van aquí. Se leen de los "Secrets" de GitHub
       ENV_PASS: ${{ secrets.ENV_PASSWORD }} 
 
     steps:
-      # 1. Descargar el código de tu repositorio
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # 2. Instalar .NET 8
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
 
-      # 3. Restaurar dependencias (NuGet)
+      # 3. Restaurar dependencias
       - name: Restore dependencies
         run: dotnet restore PlaywrightTests/PlaywrightTests.csproj
+
+      # ---> NUEVO PASO: Compilar el proyecto (Requerido por el CLI de Playwright)
+      - name: Build project
+        run: dotnet build PlaywrightTests/PlaywrightTests.csproj --configuration Release --no-restore
 
       # 4. Instalar la herramienta CLI de Playwright
       - name: Install Playwright CLI
         run: dotnet tool install --global Microsoft.Playwright.CLI
 
-      # 5 ---> NUEVO PASO: Hacer que el comando 'playwright' esté disponible
+      # 5. Hacer que el comando 'playwright' esté disponible
       - name: Add Playwright to PATH
         run: echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
 
@@ -51,6 +49,5 @@ jobs:
           playwright install --with-deps chromium
 
       # 7. Ejecutar las pruebas
-      # Fíjate que NO usamos --settings. ¡Las variables de entorno ya están inyectadas!
       - name: Run Tests
-        run: dotnet test PlaywrightTests/PlaywrightTests.csproj --filter "SuccessfulLogin"
+        run: dotnet test PlaywrightTests/PlaywrightTests.csproj --filter "SuccessfulLogin" --configuration Release --no-restore
