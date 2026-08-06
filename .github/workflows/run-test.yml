@@ -36,14 +36,21 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore PlaywrightTests/PlaywrightTests.csproj
 
-      # 4. Instalar los navegadores de Playwright en el servidor
-            # 4. Instalar los navegadores de Playwright en el servidor
+      # 4. Instalar la herramienta CLI de Playwright
+      - name: Install Playwright CLI
+        run: dotnet tool install --global Microsoft.Playwright.CLI
+
+      # 5 ---> NUEVO PASO: Hacer que el comando 'playwright' esté disponible
+      - name: Add Playwright to PATH
+        run: echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
+
+      # 6. Instalar los navegadores de Playwright en el servidor
       - name: Install Playwright Browsers
         run: |
           cd PlaywrightTests
           playwright install --with-deps chromium
 
-      # 5. Ejecutar las pruebas
+      # 7. Ejecutar las pruebas
       # Fíjate que NO usamos --settings. ¡Las variables de entorno ya están inyectadas!
       - name: Run Tests
         run: dotnet test PlaywrightTests/PlaywrightTests.csproj --filter "SuccessfulLogin"
